@@ -53,34 +53,37 @@ const PredictionPanel = ({ match, lastScoredEvent }) => {
   };
 
   return (
-    <section className="rounded-2xl card-3d p-6 space-y-5">
-      <div className="flex items-center justify-between border-b border-[#B89A7C]/30 pb-3.5">
+    <section className="rounded-2xl kb-card p-6 space-y-5">
+      <div className="flex items-center justify-between border-b border-[var(--border-color)] pb-3.5">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#9B7052]">Forecast</p>
-          <h2 className="font-editorial text-xl font-bold text-[#30231D]">Over Prediction</h2>
+          <p className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[var(--accent-primary)]">
+            Forecast
+          </p>
+          <h2 className="font-display text-xl font-bold text-[var(--text-primary)]">Over Prediction</h2>
         </div>
         {match && (
-          <span className="text-xs uppercase tracking-wider font-semibold px-3 py-1 rounded-md glass-lavender text-[#6F4E37]">
+          <span className="text-xs uppercase tracking-wider font-semibold px-3 py-1 rounded-md kb-badge-accent">
             Over {targetOver + 1}
           </span>
         )}
       </div>
 
       {!isAuthenticated ? (
-        <p className="text-sm text-[#6E625B]">
-          <Link to="/login" className="text-[#6F4E37] hover:underline font-semibold">
+        <p className="text-sm text-[var(--text-secondary)]">
+          <Link to="/login" className="text-[var(--accent-primary)] hover:underline font-semibold">
             Sign in
           </Link>{' '}
           as a fan to predict runs per over and climb the leaderboard.
         </p>
       ) : user?.role !== 'fan' ? (
-        <p className="text-sm text-[#6E625B]">Predictions are available for fan accounts.</p>
+        <p className="text-sm text-[var(--text-secondary)]">Predictions are available for fan accounts.</p>
       ) : existingForTarget ? (
-        <div className="rounded-xl glass-lavender p-4 text-sm">
-          <p className="text-[#6F4E37] font-semibold">
-            Locked for Over {targetOver + 1}: <span className="font-bold">{existingForTarget.bucket}</span> runs
+        <div className="rounded-xl kb-badge-accent p-4 text-sm">
+          <p className="font-semibold text-[var(--text-primary)]">
+            Locked for Over {targetOver + 1}:{' '}
+            <span className="font-bold text-[var(--accent-primary)]">{existingForTarget.bucket}</span> runs
           </p>
-          <p className="text-xs text-[#6E625B] mt-1">
+          <p className="text-xs text-[var(--text-secondary)] mt-1">
             Status: <span className="capitalize">{existingForTarget.status}</span>
             {existingForTarget.status === 'scored' ? ` • +${existingForTarget.points} pts` : ''}
           </p>
@@ -95,8 +98,8 @@ const PredictionPanel = ({ match, lastScoredEvent }) => {
                 onClick={() => setSelectedBucket(b)}
                 className={`py-3 rounded-xl text-sm font-semibold border transition-all cursor-pointer ${
                   selectedBucket === b
-                    ? 'glass-lavender text-[#6F4E37] border-[#6F4E37]/40 -translate-y-0.5'
-                    : 'bg-[#FFFDF9] text-[#30231D] border-[#B89A7C]/35 shadow-xs hover:border-[#6F4E37]/50 hover:-translate-y-0.5'
+                    ? 'kb-badge-accent font-bold'
+                    : 'kb-card-sub text-[var(--text-primary)] hover:border-[var(--accent-primary)]'
                 }`}
               >
                 {b} runs
@@ -106,7 +109,7 @@ const PredictionPanel = ({ match, lastScoredEvent }) => {
           <button
             type="submit"
             disabled={submitting || !match || match.status === 'completed'}
-            className="w-full py-3 rounded-xl btn-3d disabled:opacity-50 text-[#FFFDF9] uppercase tracking-wider font-semibold text-xs cursor-pointer"
+            className="w-full py-3 rounded-xl kb-btn-primary disabled:opacity-50 uppercase tracking-wider font-bold text-xs cursor-pointer"
           >
             {submitting ? 'Locking Prediction...' : `Lock Prediction for Over ${targetOver + 1}`}
           </button>
@@ -115,11 +118,20 @@ const PredictionPanel = ({ match, lastScoredEvent }) => {
 
       {feedback && (
         <div
-          className={`rounded-lg px-3.5 py-2 text-xs border ${
+          style={
             feedback.type === 'success'
-              ? 'glass-lavender text-[#6F4E37] font-medium'
-              : 'bg-rose-50 border-rose-300 text-rose-800'
-          }`}
+              ? {
+                  backgroundColor: 'var(--status-success-soft)',
+                  borderColor: 'var(--status-success)',
+                  color: 'var(--status-success)',
+                }
+              : {
+                  backgroundColor: 'var(--status-error-soft)',
+                  borderColor: 'var(--status-error)',
+                  color: 'var(--status-error)',
+                }
+          }
+          className="rounded-lg px-3.5 py-2 text-xs border font-medium"
         >
           {feedback.message}
         </div>
@@ -127,19 +139,21 @@ const PredictionPanel = ({ match, lastScoredEvent }) => {
 
       {predictions.length > 0 && (
         <div className="pt-2 space-y-2">
-          <p className="text-[11px] font-semibold text-[#9B7052] uppercase tracking-wider">Your History</p>
+          <p className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">
+            Your History
+          </p>
           <div className="space-y-1.5 max-h-40 overflow-y-auto">
             {[...predictions].reverse().map((p) => (
               <div
                 key={p._id}
-                className="flex items-center justify-between text-xs rounded-lg bg-[#FFFDF9] border border-[#B89A7C]/25 px-3.5 py-2 shadow-2xs"
+                className="flex items-center justify-between text-xs rounded-lg kb-card-sub px-3.5 py-2"
               >
-                <span className="text-[#30231D] font-medium">
+                <span className="text-[var(--text-primary)] font-medium">
                   Inn {p.innings} &bull; Over {p.over + 1} ({p.bucket})
                 </span>
                 <span
                   className={`font-semibold ${
-                    p.status === 'scored' ? 'text-[#6F4E37]' : 'text-[#6E625B]'
+                    p.status === 'scored' ? 'text-[var(--accent-primary)]' : 'text-[var(--text-secondary)]'
                   }`}
                 >
                   {p.status === 'scored' ? `${p.points} pts` : 'Pending'}

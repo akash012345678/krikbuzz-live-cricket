@@ -39,20 +39,22 @@ const AskMatchPanel = ({ matchId }) => {
   };
 
   return (
-    <section className="rounded-2xl card-3d p-6 space-y-5 flex flex-col">
-      <div className="flex items-center justify-between border-b border-[#B89A7C]/30 pb-3.5">
+    <section className="rounded-2xl kb-card p-6 space-y-5 flex flex-col">
+      <div className="flex items-center justify-between border-b border-[var(--border-color)] pb-3.5">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#9B7052]">AI Assistant</p>
-          <h2 className="font-editorial text-xl font-bold text-[#30231D]">Ask the Match</h2>
+          <p className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[var(--accent-primary)]">
+            AI Assistant
+          </p>
+          <h2 className="font-display text-xl font-bold text-[var(--text-primary)]">Ask the Match</h2>
         </div>
-        <span className="text-[11px] uppercase tracking-wider font-semibold px-2.5 py-1 rounded-md glass-lavender text-[#6F4E37]">
+        <span className="text-[11px] uppercase tracking-wider font-semibold px-2.5 py-1 rounded-md kb-badge-accent">
           Grounded
         </span>
       </div>
 
       {!isAuthenticated ? (
-        <p className="text-sm text-[#6E625B]">
-          <Link to="/login" className="text-[#6F4E37] hover:underline font-semibold">
+        <p className="text-sm text-[var(--text-secondary)]">
+          <Link to="/login" className="text-[var(--accent-primary)] hover:underline font-semibold">
             Sign in
           </Link>{' '}
           to ask questions about live match stats and events.
@@ -68,7 +70,7 @@ const AskMatchPanel = ({ matchId }) => {
                   setQuestion(q);
                   handleAsk(q);
                 }}
-                className="text-xs px-3 py-1.5 rounded-lg glass-lavender hover:-translate-y-0.5 text-[#6F4E37] font-medium transition-all cursor-pointer"
+                className="text-xs px-3 py-1.5 rounded-lg kb-card-sub hover:border-[var(--accent-primary)] text-[var(--text-primary)] font-medium transition-colors cursor-pointer"
               >
                 {q}
               </button>
@@ -83,30 +85,35 @@ const AskMatchPanel = ({ matchId }) => {
               maxLength={300}
               placeholder="Ask about score, overs, wickets..."
               aria-label="Ask the match question"
-              className="flex-1 rounded-xl border border-[#B89A7C]/45 bg-[#FFFDF9] px-3.5 py-2.5 text-sm text-[#30231D] placeholder-[#A89A8D] shadow-inner focus:border-[#6F4E37] focus:outline-none transition-colors"
+              className="flex-1 rounded-xl kb-input px-3.5 py-2.5 text-sm"
             />
             <button
               type="submit"
               disabled={loading || !question.trim()}
-              className="px-5 py-2.5 rounded-xl btn-3d disabled:opacity-50 text-[#FFFDF9] uppercase tracking-wider font-semibold text-xs cursor-pointer"
+              className="px-5 py-2.5 rounded-xl kb-btn-primary disabled:opacity-50 uppercase tracking-wider font-bold text-xs cursor-pointer"
             >
               {loading ? 'Asking...' : 'Ask'}
             </button>
           </form>
 
-          {loading && <p className="text-xs text-[#6E625B] italic">Analyzing live match records...</p>}
+          {loading && <p className="text-xs text-[var(--text-secondary)] italic">Analyzing live match records...</p>}
 
           {error && (
             <div
               role="alert"
-              className="rounded-lg border border-rose-300 bg-rose-50 px-3.5 py-2 text-xs text-rose-800"
+              style={{
+                backgroundColor: 'var(--status-error-soft)',
+                borderColor: 'var(--status-error)',
+                color: 'var(--status-error)',
+              }}
+              className="rounded-lg border px-3.5 py-2 text-xs font-medium"
             >
               {error}
             </div>
           )}
 
           {answer && (
-            <div className="rounded-xl bg-[#FFFDF9] border-l-4 border-l-[#6F4E37] border border-[#B89A7C]/35 p-4 text-sm text-[#30231D] leading-relaxed shadow-sm">
+            <div className="rounded-xl kb-card-sub border-l-4 border-l-[var(--accent-primary)] p-4 text-sm text-[var(--text-primary)] leading-relaxed">
               {answer}
             </div>
           )}
