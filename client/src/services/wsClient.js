@@ -1,9 +1,10 @@
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
 
 export const getWebSocketUrl = (matchId, since = 0) => {
-  const wsBase =
+  const wsBase = (
     import.meta.env.VITE_WS_BASE_URL ||
-    API_BASE_URL.replace(/^http/, 'ws').replace(/\/api\/?$/, '');
+    API_BASE_URL.replace(/^http/, 'ws').replace(/\/api\/?$/, '')
+  ).replace(/\/+$/, '');
   return `${wsBase}/ws?matchId=${encodeURIComponent(matchId)}&since=${encodeURIComponent(since)}`;
 };
 
